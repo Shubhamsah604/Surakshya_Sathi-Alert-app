@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SurakshyaSathi - Community Safety Alert Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>सुरक्षासाथी</h1>
+                </div>
+                <p class="subtitle">Community Safety Alert Platform</p>
+            </div>
+        </header>
+
+        <main class="auth-container">
+            <div id="login-form" class="auth-form active">
+                <div class="form-header">
+                    <h2>Welcome Back</h2>
+                    <p>Login to your account</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-phone-or-email">
+                            <span class="icon">📱</span> Phone or Email
+                        </label>
+                        <input type="text" id="login-phone-or-email" name="phone_or_email" required 
+                               placeholder="+9779800000000 or user@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">
+                            <span class="icon">🔒</span> Password
+                        </label>
+                        <input type="password" id="login-password" name="password" required 
+                               placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Login</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+                <p class="auth-toggle">
+                    Don't have an account? <a href="#" id="show-register">Register here</a>
+                </p>
+                <div id="login-error" class="error-message"></div>
+            </div>
+
+            <div id="register-form" class="auth-form">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Join SurakshyaSathi for community safety</p>
+                </div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="register-full-name">
+                            <span class="icon">👤</span> Full Name *
+                        </label>
+                        <input type="text" id="register-full-name" name="full_name" required 
+                               placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone">
+                            <span class="icon">📱</span> Phone Number *
+                        </label>
+                        <input type="tel" id="register-phone" name="phone" required 
+                               placeholder="+9779800000000" pattern="^\+?[1-9]\d{1,14}$">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">
+                            <span class="icon">📧</span> Email
+                        </label>
+                        <input type="email" id="register-email" name="email" 
+                               placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">
+                            <span class="icon">🔒</span> Password *
+                        </label>
+                        <input type="password" id="register-password" name="password" required 
+                               placeholder="Minimum 6 characters" minlength="6">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-blood-group">
+                                <span class="icon">🩸</span> Blood Group
+                            </label>
+                            <select id="register-blood-group" name="blood_group">
+                                <option value="">Select</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-gender">
+                                <span class="icon">⚧️</span> Gender
+                            </label>
+                            <select id="register-gender" name="gender">
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-allergies">
+                            <span class="icon">⚠️</span> Allergies
+                        </label>
+                        <input type="text" id="register-allergies" name="allergies" 
+                               placeholder="List any allergies">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-city">
+                            <span class="icon">📍</span> City
+                        </label>
+                        <input type="text" id="register-city" name="city" 
+                               placeholder="Your city">
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="register-location-consent" name="location_consent" required>
+                            <span>I consent to sharing my location during emergency alerts</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Create Account</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+                <p class="auth-toggle">
+                    Already have an account? <a href="login.html">Login here</a>
+                </p>
+                <div id="register-error" class="error-message"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 SurakshyaSathi. Built for community safety.</p>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+

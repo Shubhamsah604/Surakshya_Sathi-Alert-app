@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SurakshyaSathi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>सुरक्षासाथी</h1>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="user-name">User</span>
+                    <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <section class="emergency-section">
+                <div class="section-header">
+                    <h2 class="section-title">Emergency Alerts</h2>
+                </div>
+                <div class="alert-buttons">
+                    <button id="sos-btn" class="alert-btn sos-btn" aria-label="SOS Emergency Alert">
+                        <span class="alert-btn-icon">🚨</span>
+                        <span class="alert-btn-text">Danger</span>
+                    </button>
+
+                    <button id="accident-btn" class="alert-btn accident-btn" aria-label="Accident Alert">
+                        <span class="alert-btn-icon">🚨</span>
+                        <span class="alert-btn-text">Accident</span>
+                    </button>
+
+
+                </div>
+
+                <div id="alert-status" class="alert-status hidden"></div>
+
+                <div id="active-alert-controls" class="active-alert-controls hidden">
+                    <div class="alert-active-info">
+                        <span class="pulse-dot"></span>
+                        <p>Alert is active. Live location sharing...</p>
+                    </div>
+                    <button id="cancel-alert-btn" class="btn btn-danger btn-block">Cancel Alert</button>
+                </div>
+            </section>
+
+            <section class="contacts-section">
+                <div class="section-header">
+                    <h2 class="section-title">My Trusted Contacts</h2>
+                    <button id="add-contact-btn" class="btn btn-primary btn-sm">
+                        <span>+</span> Add Contact
+                    </button>
+                </div>
+
+                <div id="contacts-list" class="contacts-list">
+                    <div class="loading-placeholder">Loading contacts...</div>
+                </div>
+
+                <div id="contact-modal" class="modal hidden">
+                    <div class="modal-backdrop" id="modal-backdrop"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="modal-title">Add Contact</h3>
+                            <button class="modal-close" id="close-modal">&times;</button>
+                        </div>
+                        <form id="contact-form">
+                            <input type="hidden" id="contact-id" name="id">
+                            <div class="form-group">
+                                <label for="contact-name">
+                                    <span class="icon">👤</span> Name *
+                                </label>
+                                <input type="text" id="contact-name" name="name" required
+                                       placeholder="Contact name">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-phone">
+                                    <span class="icon">📱</span> Phone Number *
+                                </label>
+                                <input type="tel" id="contact-phone" name="phone" required
+                                       placeholder="+9779800000000" pattern="^\+?[1-9]\d{1,14}$">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">
+                                    <span class="icon">📧</span> Email Address
+                                </label>
+                                <input type="email" id="contact-email" name="email"
+                                       placeholder="contact@example.com">
+                                <small style="color: #666; font-size: 0.85em; display: block; margin-top: 4px;">
+                                    Recommended: Valid email required for emergency alert notifications
+                                </small>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-relation">
+                                    <span class="icon">🤝</span> Relation
+                                </label>
+                                <input type="text" id="contact-relation" name="relation"
+                                       placeholder="Friend, Family, etc.">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="cancel-contact">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="authorities-section">
+                <div class="section-header">
+                    <h2 class="section-title">Nearby Authorities</h2>
+                    <button id="refresh-authorities-btn" class="btn btn-secondary btn-sm">
+                         Refresh
+                    </button>
+                </div>
+
+                <div id="authorities-list" class="authorities-list">
+                    <div class="loading-placeholder">Loading nearby authorities...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

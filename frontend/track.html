@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Tracking - SurakshyaSathi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>Live Tracking</h1>
+                </div>
+            </div>
+        </header>
+
+        <main class="tracking-main">
+            <div id="alert-info" class="alert-info">
+                <div class="info-card">
+                    <h3 id="alert-type" class="alert-type-title"></h3>
+                    <p id="alert-user-name" class="alert-user"></p>
+                    <p id="alert-time" class="alert-time"></p>
+                    <p id="alert-status" class="status-badge"></p>
+                </div>
+            </div>
+
+            <div id="map-container" class="map-container">
+                <div id="map" class="map"></div>
+                <div id="map-loading" class="map-loading">
+                    <div class="spinner"></div>
+                    <p>Loading map...</p>
+                </div>
+            </div>
+
+            <div id="user-details" class="user-details">
+                <h3>Emergency Information</h3>
+                <div class="details-grid">
+                    <div class="detail-row">
+                        <span class="detail-label">📞 Phone:</span>
+                        <a id="user-phone-link" href="#" class="detail-value"></a>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">🩸 Blood Group:</span>
+                        <span id="user-blood-group" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">⚠️ Allergies:</span>
+                        <span id="user-allergies" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">🕐 Last Update:</span>
+                        <span id="last-update" class="detail-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tracking-actions">
+                <a id="call-button" href="#" class="btn btn-primary btn-block">
+                    📞 Call User
+                </a>
+                <a id="maps-button" href="#" target="_blank" class="btn btn-secondary btn-block">
+                    📍 Open in Maps
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/track.js"></script>
+</body>
+</html>
+

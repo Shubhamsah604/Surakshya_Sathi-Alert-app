@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SurakshyaSathi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>सुरक्षासाथी</h1>
+                </div>
+                <p class="subtitle">Community Safety Alert Platform</p>
+            </div>
+        </header>
+
+        <main class="auth-container">
+            <div id="login-form" class="auth-form active">
+                <div class="form-header">
+                    <h2>Welcome Back</h2>
+                    <p>Login to your account</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-phone-or-email">
+                            <span class="icon">📱</span> Phone or Email
+                        </label>
+                        <input type="text" id="login-phone-or-email" name="phone_or_email" required
+                               placeholder="+9779800000000 or user@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">
+                            <span class="icon">🔒</span> Password
+                        </label>
+                        <input type="password" id="login-password" name="password" required
+                               placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Login</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+                <p class="auth-toggle">
+                    Don't have an account? <a href="index.html">Register here</a>
+                </p>
+                <div id="login-error" class="error-message"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 SurakshyaSathi. Built for community safety.</p>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
